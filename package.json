@@ -6,9 +6,11 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsc --target ES2020 --module commonjs --moduleResolution node --skipLibCheck --strict --outDir .test-build src/lib/api.ts && node --test tests/api.test.mjs"
+    "test": "tsc --target ES2020 --module commonjs --moduleResolution node --skipLibCheck --strict --outDir .test-build src/lib/api.ts 'src/app/api/waza/[...path]/route.ts' && node tests/api.test.mjs && node tests/proxy.test.mjs && node tests/ui-contract.test.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -21,6 +23,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.0",
+    "prettier": "3.10.2",
     "typescript": "^5.9.3"
   }
 }
