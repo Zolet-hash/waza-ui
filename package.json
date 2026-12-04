@@ -1,0 +1,26 @@
+{
+  "name": "waza-ui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --target ES2020 --module commonjs --moduleResolution node --skipLibCheck --strict --outDir .test-build src/lib/api.ts && node --test tests/api.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5.9.3"
+  }
+}
